@@ -19,6 +19,7 @@ include(cmake/mingw-stdexcept.cmake)
 include(CTest)
 
 add_library(apache_core
+  src/configuration/save_directory.cpp src/configuration/save_directory.h
   src/frontend/multiplayer_chat.cpp src/frontend/multiplayer_chat.h
   src/multiplayer/peer_group.cpp src/multiplayer/peer_group.h
   src/multiplayer/connections.cpp src/multiplayer/connections.h
@@ -314,6 +315,9 @@ add_executable(apache_inspect src/inspect_options.cpp src/inspect_options.h src/
 target_link_libraries(apache_inspect PRIVATE apache_core Boost::program_options)
 
 if(BUILD_TESTING)
+  add_executable(save_directory_tests tests/save_directory.cpp)
+  target_link_libraries(save_directory_tests PRIVATE apache_core)
+  add_test(NAME save_directory_tests COMMAND save_directory_tests)
   add_executable(transport_tests tests/transport.cpp)
   target_link_libraries(transport_tests PRIVATE apache_core)
   add_test(NAME transport_tests COMMAND transport_tests)

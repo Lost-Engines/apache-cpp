@@ -23,6 +23,7 @@
 #include "resources/animation.h"
 #include "resources/data_store.h"
 #include "resources/installation.h"
+#include "configuration/save_directory.h"
 
 namespace {
 unsigned int number(int64_t const value) {
@@ -241,10 +242,7 @@ int main(int const argc, char const *const argv[]) try {
     apache::resources::write_ppm(capture, mission ? mission->frame.image : frame.image);
     return EXIT_SUCCESS;
   }
-  auto const data_root{std::filesystem::weakly_canonical(data.directory())};
-  auto const save_root{std::filesystem::weakly_canonical(save_directory)};
-  auto const relative{save_root.lexically_relative(data_root)};
-  if(relative.empty() || (!relative.empty() && *relative.begin() != "..")) throw std::runtime_error{"Save directory must be outside the original game data"};
+  apache::configuration::validate_save_directory(data.directory(), save_directory);
   frontend.load_profiles(save_directory);
   if(directory) apache::resources::remember_game_directory(data.directory(), save_directory);
   if(override_model) frontend.options.arcade = mission_options.arcade;

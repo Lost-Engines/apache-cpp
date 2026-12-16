@@ -29,7 +29,9 @@ That location is remembered for subsequent launches. The reference is the Januar
 
 Flight opens the training, single-mission and campaign choices. Briefing maps support route editing, payload selection and a live 3D preview. Use Preferences to choose graphics, flight model, difficulty, audio and keyboard/joystick controls.
 
-Arrow keys control pitch and roll, Q/A change collective, Enter selects a weapon, and Space fires. F2/F3 select the pilot/gunner cockpit. F1 opens the illustrated manual in single-player flight. P or Pause pauses; Ctrl+Escape asks whether to end the sortie (Y/N).
+Arrow keys control pitch and roll, Q/A change collective, Enter selects a weapon, and Space fires. F2/F3 select the pilot/gunner cockpit. F1 opens the illustrated manual in single-player flight. P or Pause pauses and dims the screen.
+
+Landing in friendly or neutral territory brings up the end-of-mission prompt. Press Y to finish or N to keep flying. Ctrl+Escape opens the same prompt in flight. After training, single missions and campaign sorties, the debrief shows your flight path in red and lists losses by side.
 
 The window uses square pixels and nearest-neighbour scaling. `--skip-intro` skips the opening sequence, and `--no-audio` disables playback. Run `apache --help` for other options.
 

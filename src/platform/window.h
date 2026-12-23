@@ -33,7 +33,7 @@ public:
   GLFWwindow *get() const;
   bool poll();
   bool focused() const;
-  std::optional<cursor> cursor_position() const;
+  std::optional<cursor> logical_cursor(cursor position) const;
   void title(std::string const &text);
   void present(render::framebuffer const &frame);
 };
